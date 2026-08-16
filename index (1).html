@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>शाम के ५ बजे — cartoon wali TV</title>
+<meta name="description" content="2000s ki shaam. Homework baad mein, pehle cartoon. TV chalu karo." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Karla:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --wall:#A9BF97; --wall-dado:#7E9A6F; --dusk:#2A211B;
+  --amber:#F2A65A; --wood:#6B4A2F; --wood-d:#503620;
+  --sofa:#8E3B2F; --cream:#F6EEDD;
+  --glass:rgba(24,16,12,.55); --glass-brd:rgba(255,255,255,.15);
+  --accent:#FFD97A;
+  font-size:clamp(14px,1.1vw,17px);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:'Karla',system-ui,sans-serif;background:var(--dusk);color:var(--cream);overflow:hidden}
+.hindi{font-family:'Baloo 2','Karla',sans-serif}
+button{font:inherit;color:inherit}
+
+/* ---------- ROOM ---------- */
+.room{position:fixed;inset:0;overflow:hidden;background:
+  linear-gradient(180deg,#96AE85 0%,var(--wall) 46%,var(--wall) 74%,var(--wall-dado) 74.4%,var(--wall-dado) 88%,#4a3a2a 88.3%,#3d2f21 100%)}
+.room::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120vmax 90vmax at 86% 42%,rgba(242,166,90,.28),transparent 55%),
+             radial-gradient(90vmax 70vmax at 12% 110%,rgba(20,14,10,.5),transparent 60%);
+  transition:opacity 1.2s ease}
+body.tv-on .room::after{opacity:.8}
+/* steady CRT light spill (no flicker) */
+.roomglow{position:absolute;left:24%;top:30%;width:34vmax;height:26vmax;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(189,235,247,.26),transparent 70%);
+  opacity:0;transition:opacity 1.6s ease;pointer-events:none;filter:blur(8px)}
+body.tv-on .roomglow{opacity:1}
+
+/* ---------- CEILING FAN ---------- */
+.fan{position:absolute;top:-1vmin;left:50%;transform:translateX(-50%);width:30vmin;height:14vmin;pointer-events:none}
+.fan .rod{position:absolute;left:50%;top:0;width:.8vmin;height:5vmin;background:#84642e;transform:translateX(-50%)}
+.fan .hub{position:absolute;left:50%;top:5vmin;width:5vmin;height:2.6vmin;background:#a9812f;border-radius:1.3vmin;transform:translateX(-50%)}
+.fan .blades{position:absolute;left:50%;top:6.2vmin;width:28vmin;height:2.2vmin;transform:translateX(-50%);animation:fanspin .5s linear infinite}
+@keyframes fanspin{from{transform:translateX(-50%) scaleX(1)}25%{transform:translateX(-50%) scaleX(.15)}50%{transform:translateX(-50%) scaleX(-1)}75%{transform:translateX(-50%) scaleX(-.15)}to{transform:translateX(-50%) scaleX(1)}}
+.fan .blades::before,.fan .blades::after{content:"";position:absolute;top:.3vmin;width:12vmin;height:1.6vmin;background:#8a6a2c;border-radius:.8vmin}
+.fan .blades::before{left:0}.fan .blades::after{right:0}
+
+/* ---------- WINDOW ---------- */
+.window{position:absolute;right:6%;top:16%;width:24vmin;height:34vmin;background:linear-gradient(180deg,#FBD489 0%,var(--amber) 45%,#D96C4A 80%,#B7503F 100%);border:1.6vmin solid var(--wood);border-radius:1vmin;box-shadow:0 1.5vmin 4vmin rgba(0,0,0,.28), inset 0 0 6vmin rgba(255,220,150,.55)}
+.window .sun{position:absolute;left:18%;top:22%;width:7vmin;height:7vmin;border-radius:50%;background:radial-gradient(circle,#FFF3CE 0 40%,#FFD97A 70%,rgba(255,217,122,0) 72%)}
+.window .bar-v{position:absolute;left:50%;top:0;bottom:0;width:1.2vmin;background:var(--wood);transform:translateX(-50%)}
+.window .bar-h{position:absolute;top:50%;left:0;right:0;height:1.2vmin;background:var(--wood);transform:translateY(-50%)}
+.window .bldg{position:absolute;bottom:0;width:34%;background:#9A4C3C;opacity:.75}
+.window .bldg.b1{left:4%;height:34%}.window .bldg.b2{left:44%;height:46%;background:#7E3D33}.window .bldg.b3{right:2%;height:26%}
+.window .bird{position:absolute;width:2.2vmin;height:.9vmin;left:60%;top:18%;opacity:.7}
+.window .bird::before,.window .bird::after{content:"";position:absolute;top:0;width:1.1vmin;height:.9vmin;border:solid #5b3527;border-width:.28vmin .28vmin 0 0;border-radius:0 100% 0 0}
+.window .bird::before{left:0;transform:skewX(-14deg)}.window .bird::after{right:0;transform:scaleX(-1) skewX(-14deg)}
+.window .bird.b2{left:70%;top:26%;transform:scale(.7)}
+.curtain{position:absolute;top:-2vmin;width:7vmin;height:40vmin;background:repeating-linear-gradient(90deg,#C4655A 0 1.4vmin,#B0554C 1.4vmin 2.8vmin);border-radius:0 0 3vmin 3vmin;box-shadow:inset -1vmin 0 2vmin rgba(0,0,0,.18)}
+.curtain.left{left:-4.5vmin;transform:rotate(2deg)}
+.curtain.right{right:-4.5vmin;transform:rotate(-2deg)}
+.curtain-rod{position:absolute;top:-3vmin;left:-6vmin;right:-6vmin;height:1vmin;background:#4e3620;border-radius:1vmin}
+
+/* ---------- WALL DECOR ---------- */
+.calendar{position:absolute;left:9%;top:17%;width:11vmin;height:15vmin;background:var(--cream);border-radius:.6vmin;box-shadow:0 .8vmin 2vmin rgba(0,0,0,.25);transform:rotate(-1.5deg);overflow:hidden}
+.calendar .cal-img{height:58%;background:linear-gradient(160deg,#E8A03E,#C4574F 70%);display:flex;align-items:center;justify-content:center;font-size:3.4vmin}
+.calendar .cal-date{text-align:center;color:#33281c;font-family:'Baloo 2';font-weight:800;font-size:3vmin;line-height:1.1;padding-top:.6vmin}
+.calendar .cal-sub{text-align:center;color:#7c6a4f;font-size:1.15vmin;letter-spacing:.14em}
+.frame{position:absolute;left:23%;top:15%;width:8vmin;height:10vmin;background:#D9C9A5;border:1vmin solid var(--wood-d);box-shadow:0 .8vmin 2vmin rgba(0,0,0,.25);transform:rotate(1.2deg);display:flex;align-items:center;justify-content:center;font-size:3.2vmin}
+.tubelight{position:absolute;left:38%;top:7%;width:26vmin;height:1.4vmin;background:linear-gradient(180deg,#fff,#cfd8d2);border-radius:1vmin;box-shadow:0 0 3vmin rgba(255,255,240,.3)}
+.tubelight::before{content:"";position:absolute;left:-1.4vmin;right:-1.4vmin;top:.2vmin;height:1vmin;background:#5c6b5f;z-index:-1;border-radius:1vmin}
+
+/* ---------- TV + CABINET ---------- */
+.tv-unit{position:absolute;left:50%;bottom:9%;transform:translateX(-72%);width:52vmin;display:flex;flex-direction:column;align-items:center}
+.antenna{position:relative;width:0;height:7vmin}
+.antenna::before,.antenna::after{content:"";position:absolute;bottom:0;width:.45vmin;height:9vmin;background:#3b3b3b;border-radius:1vmin;transform-origin:bottom}
+.antenna::before{transform:rotate(-26deg)}.antenna::after{transform:rotate(22deg)}
+.tv{position:relative;width:40vmin;height:30vmin;background:linear-gradient(180deg,#7d5a3a,#5f4126);border-radius:2.4vmin;box-shadow:0 2.4vmin 5vmin rgba(0,0,0,.45),inset 0 .4vmin 0 rgba(255,255,255,.14);padding:2.2vmin;display:flex;gap:1.8vmin;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.screen{position:relative;flex:1;background:#141a17;border-radius:2.6vmin/3.4vmin;overflow:hidden;box-shadow:inset 0 0 3vmin rgba(0,0,0,.9);border:.7vmin solid #2b2119}
+.screen .off-sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(180,200,205,.12) 46%,rgba(180,200,205,.05) 55%,transparent 60%)}
+.screen .picture{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;background:linear-gradient(160deg,#1E6F8C 0%,#2FA3B8 40%,#65C99F 78%,#F0C75E 100%)}
+.screen.is-on .picture{opacity:1}
+.screen .glass{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 20%,rgba(255,255,255,.14),transparent 45%);pointer-events:none}
+.eq{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);display:flex;gap:1vmin;opacity:0;transition:opacity .8s}
+.screen.is-on .eq{opacity:1}
+.eq span{width:1.6vmin;height:3vmin;background:rgba(255,255,255,.92);border-radius:.8vmin;animation:eqb 1.1s ease-in-out infinite}
+.eq span:nth-child(2){animation-delay:.15s;height:5vmin}.eq span:nth-child(3){animation-delay:.3s;height:2.4vmin}
+.eq span:nth-child(4){animation-delay:.45s;height:4.4vmin}.eq span:nth-child(5){animation-delay:.6s;height:3.2vmin}
+@keyframes eqb{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1.15)}}
+body.paused .eq span{animation-play-state:paused;transform:scaleY(.45)}
+.screen .osd{position:absolute;left:6%;top:7%;font-family:'Baloo 2';font-weight:700;color:#DFF9E2;font-size:1.9vmin;text-shadow:0 0 1vmin rgba(0,0,0,.5);opacity:0;transition:opacity .6s}
+.screen.is-on .osd{opacity:.95}
+.screen .break-tag{position:absolute;right:6%;bottom:8%;font-family:'Baloo 2';font-weight:800;background:#E4572E;color:#fff;font-size:1.7vmin;padding:.2vmin 1.2vmin;border-radius:.6vmin;opacity:0;transform:rotate(-3deg);transition:opacity .4s}
+.screen.is-break .break-tag{opacity:1}
+.tv-side{width:7.5vmin;display:flex;flex-direction:column;align-items:center;gap:1.4vmin;padding-top:1vmin}
+.speaker{width:100%;height:9vmin;border-radius:1vmin;background:repeating-linear-gradient(180deg,#3d2c1c 0 .7vmin,#553d27 .7vmin 1.4vmin)}
+.knob{width:4vmin;height:4vmin;border-radius:50%;background:radial-gradient(circle at 35% 32%,#d9b98c,#8a683f 70%);box-shadow:0 .5vmin 1vmin rgba(0,0,0,.4),inset 0 -.4vmin .6vmin rgba(0,0,0,.3);position:relative;transition:transform .35s}
+.knob::after{content:"";position:absolute;left:50%;top:12%;width:.5vmin;height:1.3vmin;background:#3a2a17;border-radius:.4vmin;transform:translateX(-50%)}
+body.tv-on .knob.power{transform:rotate(120deg)}
+.knob.small{width:2.6vmin;height:2.6vmin}
+.power-led{width:1vmin;height:1vmin;border-radius:50%;background:#5c2020;transition:all .5s}
+body.tv-on .power-led{background:#4be36b;box-shadow:0 0 1.4vmin #4be36b}
+.tv-hint{margin-top:1.4vmin;font-family:'Baloo 2';font-weight:700;font-size:2vmin;color:#fff;background:var(--glass);backdrop-filter:blur(6px);padding:.6vmin 2vmin;border-radius:3vmin;animation:bob 1.8s ease-in-out infinite;box-shadow:0 .6vmin 2vmin rgba(0,0,0,.3)}
+@keyframes bob{50%{transform:translateY(-.6vmin)}}
+body.tv-on .tv-hint{display:none}
+.cabinet{width:46vmin;height:10vmin;background:linear-gradient(180deg,var(--wood),var(--wood-d));border-radius:.8vmin;margin-top:.6vmin;box-shadow:0 2vmin 4vmin rgba(0,0,0,.4);position:relative;display:flex;align-items:center;justify-content:space-around;padding:0 2vmin}
+.vcr{width:16vmin;height:4.6vmin;background:#2e2a26;border-radius:.5vmin;position:relative;box-shadow:inset 0 .3vmin 0 rgba(255,255,255,.08)}
+.vcr::before{content:"";position:absolute;left:8%;top:32%;width:52%;height:36%;background:#141210;border-radius:.3vmin}
+.vcr::after{content:"";position:absolute;right:8%;top:38%;width:2.4vmin;height:1vmin;background:#5ad07a;border-radius:.2vmin}
+.cassettes{display:flex;gap:.7vmin;align-items:flex-end}
+.cassettes i{display:block;width:1.6vmin;height:5vmin;border-radius:.25vmin}
+.cassettes i:nth-child(1){background:#C4574F}.cassettes i:nth-child(2){background:#3E7BA6;height:5.6vmin}
+.cassettes i:nth-child(3){background:#DE9E36;height:4.6vmin}.cassettes i:nth-child(4){background:#5B8C5A;height:5.2vmin}
+
+/* ---------- FLOOR PROPS ---------- */
+.sofa{position:absolute;left:-4vmin;bottom:-2vmin;width:46vmin;height:26vmin}
+.sofa .seat{position:absolute;bottom:0;left:0;right:0;height:15vmin;background:var(--sofa);border-radius:3vmin 3vmin 1vmin 1vmin;box-shadow:inset 0 1.4vmin 0 rgba(255,255,255,.09),0 2vmin 4vmin rgba(0,0,0,.4)}
+.sofa .back{position:absolute;bottom:9vmin;left:2vmin;right:2vmin;height:14vmin;background:#7C332B;border-radius:2.6vmin 2.6vmin 0 0}
+.sofa .sheet{position:absolute;bottom:6vmin;left:4vmin;width:26vmin;height:13vmin;border-radius:1.6vmin;transform:rotate(-2deg);background:#E8D6A8;background-image:radial-gradient(#C4574F 12%,transparent 13%),radial-gradient(#5B8C5A 10%,transparent 11%);background-size:5vmin 5vmin,5vmin 5vmin;background-position:0 0,2.5vmin 2.5vmin;box-shadow:0 1vmin 2vmin rgba(0,0,0,.2)}
+.sofa .pillow{position:absolute;bottom:11vmin;right:5vmin;width:9vmin;height:8vmin;background:#DE9E36;border-radius:1.6vmin;transform:rotate(8deg);box-shadow:inset -1vmin -1vmin 0 rgba(0,0,0,.12)}
+.rug{position:absolute;left:38%;bottom:1%;width:34vmin;height:5vmin;background:repeating-linear-gradient(90deg,#9A4C3C 0 4vmin,#B7714A 4vmin 8vmin);border-radius:50%;opacity:.85;transform:translateX(-20%)}
+.table{position:absolute;right:12%;bottom:4%;width:20vmin;height:12vmin}
+.table .top{position:absolute;top:0;left:0;right:0;height:2vmin;background:var(--wood);border-radius:.6vmin;box-shadow:0 1vmin 3vmin rgba(0,0,0,.35)}
+.table .leg{position:absolute;top:2vmin;width:1.6vmin;height:10vmin;background:var(--wood-d)}
+.table .leg.l{left:1.6vmin}.table .leg.r{right:1.6vmin}
+.glass-drink{position:absolute;right:24%;bottom:calc(4% + 12vmin);width:3vmin;height:5vmin;background:linear-gradient(180deg,rgba(255,255,255,.25) 0 28%,#C0334D 28% 100%);border-radius:.4vmin .4vmin .8vmin .8vmin;border:.3vmin solid rgba(255,255,255,.5);border-top:none}
+.glass-drink::after{content:"";position:absolute;top:-3vmin;left:55%;width:.5vmin;height:4vmin;background:#F2E4C4;border-radius:.4vmin;transform:rotate(14deg)}
+.bag{position:absolute;left:44%;bottom:3.5%;width:9vmin;height:8vmin;background:#3E7BA6;border-radius:1.4vmin 1.4vmin 1vmin 1vmin;transform:rotate(-10deg);box-shadow:0 1vmin 2.4vmin rgba(0,0,0,.35)}
+.bag::before{content:"";position:absolute;left:16%;top:26%;width:68%;height:52%;background:#2F5E80;border-radius:1vmin}
+.bag::after{content:"";position:absolute;left:30%;top:-1.6vmin;width:40%;height:2vmin;border:.6vmin solid #2F5E80;border-bottom:none;border-radius:1.6vmin 1.6vmin 0 0}
+.chappal{position:absolute;left:58%;bottom:2.8%;width:5vmin;height:2vmin;background:#4a63b8;border-radius:60% 40% 40% 60%;transform:rotate(14deg);box-shadow:6vmin -0.6vmin 0 -0.2vmin #4a63b8}
+.plant{position:absolute;right:2.5%;bottom:5%;width:10vmin;height:20vmin}
+.plant .pot{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:8vmin;height:6vmin;background:#B7503F;border-radius:.8vmin .8vmin 2vmin 2vmin}
+.plant .leaf{position:absolute;bottom:5vmin;left:50%;width:3vmin;height:12vmin;background:#4F7A46;border-radius:50% 50% 0 50%;transform-origin:bottom}
+.plant .leaf.l1{transform:translateX(-50%) rotate(-24deg)}
+.plant .leaf.l2{transform:translateX(-50%) scaleY(1.15);background:#5B8C5A}
+.plant .leaf.l3{transform:translateX(-50%) rotate(24deg)}
+
+/* ---------- TOP UI ---------- */
+.ui-top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:2.2vmin 3vmin;z-index:30;pointer-events:none}
+.ui-top>*{pointer-events:auto}
+.clock{font-family:'Baloo 2';font-weight:700;font-size:2.4vmin;text-shadow:0 .3vmin 1vmin rgba(0,0,0,.5)}
+.clock small{font-size:1.6vmin;opacity:.85;margin-left:.5vmin}
+.online{display:flex;align-items:center;gap:.9vmin;background:var(--glass);backdrop-filter:blur(8px);padding:.8vmin 1.8vmin;border-radius:3vmin;font-weight:600;font-size:1.9vmin}
+.online .dot{width:1.1vmin;height:1.1vmin;min-width:8px;min-height:8px;border-radius:50%;background:#4be36b;box-shadow:0 0 1.2vmin #4be36b}
+.links{display:flex;gap:1.4vmin}
+.links a,.credit{font-size:1.7vmin;text-decoration:none;color:var(--cream);background:var(--glass);backdrop-filter:blur(8px);padding:.8vmin 1.8vmin;border-radius:3vmin;font-weight:600}
+.links a:hover{color:var(--accent)}
+.title-card{position:fixed;top:9vmin;left:0;right:0;text-align:center;z-index:25;pointer-events:none}
+.title-card h1{font-family:'Baloo 2';font-weight:800;font-size:9vmin;line-height:1;color:#fff;text-shadow:0 .5vmin 0 rgba(58,42,23,.55),0 2vmin 6vmin rgba(0,0,0,.35)}
+.title-card p{font-family:'Baloo 2';font-weight:600;font-size:2.4vmin;color:#FFF3D6;text-shadow:0 .3vmin 1.4vmin rgba(0,0,0,.5);margin-top:.8vmin}
+
+/* ---------- NOW PLAYING BAR ---------- */
+.bar{position:fixed;left:50%;bottom:3.4vmin;transform:translateX(-50%);z-index:40;width:min(640px,92vw);
+  display:flex;align-items:center;gap:14px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--glass-brd);border-radius:999px;padding:10px 18px 10px 10px;box-shadow:0 18px 50px rgba(0,0,0,.45);
+  opacity:0;translate:0 14px;transition:opacity .7s ease,translate .7s ease;pointer-events:none}
+body.tv-on .bar{opacity:1;translate:0 0;pointer-events:auto}
+.bar img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#241a14;border:1px solid var(--glass-brd)}
+.meta{flex:1;min-width:0}
+.song{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chan{font-size:12.5px;opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.progress{margin-top:7px;height:3px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0%;background:var(--accent);border-radius:99px;transition:width .5s linear}
+.time{font-size:11px;opacity:.65;margin-top:4px;font-variant-numeric:tabular-nums}
+.playbtn{flex:none;width:52px;height:52px;border-radius:50%;border:none;background:#fff;color:#171009;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.playbtn svg{width:20px;height:20px;fill:currentColor}
+.playbtn:active{transform:scale(.94)}
+.noskip{flex:none;font-family:'Baloo 2';font-size:11.5px;line-height:1.3;opacity:.65;max-width:92px;text-align:center}
+
+/* ---------- SETUP NOTICE ---------- */
+.setup{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(12,8,6,.82);backdrop-filter:blur(6px);padding:24px}
+.setup.show{display:flex}
+.setup .card{max-width:560px;background:#241b13;border:1px solid var(--glass-brd);border-radius:18px;padding:32px;line-height:1.65}
+.setup h2{font-family:'Baloo 2';font-size:24px;margin-bottom:12px;color:var(--accent)}
+.setup p{margin-bottom:10px;font-size:15px}
+.setup code{background:rgba(255,255,255,.1);padding:.15em .45em;border-radius:.35em;font-size:.9em}
+
+:focus-visible{outline:.4vmin solid var(--accent);outline-offset:.3vmin}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:640px){
+  .title-card h1{font-size:13vmin}
+  .title-card{top:12vmin}
+  .tv-unit{transform:translateX(-50%);width:80vmin;bottom:24%}
+  .tv{width:64vmin;height:46vmin}
+  .cabinet{width:70vmin}
+  .sofa,.frame{display:none}
+  .window{right:4%;top:10%;width:28vmin;height:36vmin}
+  .calendar{left:5%;top:9%}
+  .bar{width:94vw;bottom:2.4vmin}
+  .noskip{display:none}
+  .clock,.online{font-size:3vmin}
+  .links a,.credit{font-size:2.6vmin}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== SCENE ==================== -->
+<div class="room" aria-hidden="true">
+  <div class="roomglow"></div>
+  <div class="tubelight"></div>
+  <div class="fan"><div class="rod"></div><div class="blades"></div><div class="hub"></div></div>
+  <div class="calendar">
+    <div class="cal-img">🛕</div>
+    <div class="cal-date" id="calDate">--</div>
+    <div class="cal-sub" id="calMonth">CALENDAR</div>
+  </div>
+  <div class="frame">👨‍👩‍👧‍👦</div>
+  <div class="window">
+    <div class="curtain-rod"></div>
+    <div class="sun"></div>
+    <div class="bldg b1"></div><div class="bldg b2"></div><div class="bldg b3"></div>
+    <div class="bird"></div><div class="bird b2"></div>
+    <div class="bar-v"></div><div class="bar-h"></div>
+    <div class="curtain left"></div><div class="curtain right"></div>
+  </div>
+  <div class="sofa"><div class="back"></div><div class="seat"></div><div class="sheet"></div><div class="pillow"></div></div>
+  <div class="rug"></div>
+  <div class="table"><div class="top"></div><div class="leg l"></div><div class="leg r"></div></div>
+  <div class="glass-drink"></div>
+  <div class="bag"></div>
+  <div class="chappal"></div>
+  <div class="plant"><div class="leaf l1"></div><div class="leaf l3"></div><div class="leaf l2"></div><div class="pot"></div></div>
+</div>
+
+<!-- TV (clickable) -->
+<div class="tv-unit">
+  <div class="antenna" aria-hidden="true"></div>
+  <div class="tv" id="tv" role="button" tabindex="0" aria-label="TV chalu / band karo">
+    <div class="screen" id="screen">
+      <div class="off-sheen"></div>
+      <div class="picture"></div>
+      <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="osd hindi" id="osd">CH-05</div>
+      <div class="break-tag hindi">ब्रेक के बाद…</div>
+      <div class="glass"></div>
+    </div>
+    <div class="tv-side">
+      <div class="speaker"></div>
+      <div class="knob power" title="Power"></div>
+      <div class="knob small" title="Volume"></div>
+      <div class="power-led"></div>
+    </div>
+  </div>
+  <div class="cabinet">
+    <div class="vcr"></div>
+    <div class="cassettes"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="tv-hint hindi">👆 TV चालू करो</div>
+</div>
+
+<!-- ==================== UI ==================== -->
+<div class="ui-top">
+  <div class="clock hindi"><span id="clockTime">--:--</span><small id="clockAmpm"></small></div>
+  <div class="online"><span class="dot"></span><span id="onlineCount">–</span>&nbsp;bachche dekh rahe hain</div>
+  <div class="links" id="links"><span class="credit">made with ☕ &amp; yaadein</span></div>
+</div>
+
+<div class="title-card">
+  <h1 class="hindi">शाम के ५ बजे</h1>
+  <p class="hindi" id="tagline">होमवर्क बाद में। पहले कार्टून। 📺</p>
+</div>
+
+<!-- Now playing -->
+<div class="bar" id="npBar">
+  <img id="npThumb" alt="" />
+  <div class="meta">
+    <div class="song" id="npTitle">…</div>
+    <div class="chan" id="npChan"></div>
+    <div class="progress"><i id="npProg"></i></div>
+    <div class="time" id="npTime">0:00 / 0:00</div>
+  </div>
+  <button class="playbtn" id="playBtn" aria-label="Play ya pause">
+    <svg id="icoPause" viewBox="0 0 24 24"><path d="M7 4h4v16H7zM13 4h4v16h-4z"/></svg>
+    <svg id="icoPlay" viewBox="0 0 24 24" style="display:none"><path d="M8 5v14l11-7z"/></svg>
+  </button>
+  <div class="noskip">remote papa ke paas hai 😌</div>
+</div>
+
+<!-- Setup / file:// notice -->
+<div class="setup" id="setupNotice">
+  <div class="card">
+    <h2 class="hindi">बस एक कदम बाकी! 🎬</h2>
+    <p id="setupMsg">Music sirf tab chalega jab site kisi web address se khuli ho (Netlify/GitHub link) — file par double-click karne se YouTube block ho jata hai.</p>
+  </div>
+</div>
+
+<div id="ytplayer" style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;"></div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   ★★★  CONFIG — THIS IS THE ONLY PART YOU EDIT  ★★★
+   ══════════════════════════════════════════════════════════════ */
+
+/* 1) Songs — video ID = link mein v= ke baad wala part */
+const SONGS = [
+  "0twHv5ARNmc",
+  "6p9GSPNyLKs",
+  "oAMsaTCrK5c",
+  "5TN_9xCrWFA",
+  "Ux70bUb4tyo",
+];
+
+/* 2) Optional: top-right streaming links (khali chhodo to hide) */
+const SPOTIFY_URL = "";
+const YTMUSIC_URL = "";
+
+/* 3) Optional ad jingles between songs */
+const AD_BREAKS = [];
+const AD_EVERY  = 3;
+const SHUFFLE   = true;
+
+/* ─────────────── engine (no need to touch below) ─────────────── */
+const $ = id => document.getElementById(id);
+const body = document.body;
+let player, ready = false, tvOn = false;
+let queue = [], qi = 0, songsSinceAd = 0, isAd = false, watchdog = null;
+
+/* streaming links */
+(function(){
+  const L = $('links');
+  if (YTMUSIC_URL) L.insertAdjacentHTML('afterbegin', `<a href="${YTMUSIC_URL}" target="_blank" rel="noopener">YT Music ↗</a>`);
+  if (SPOTIFY_URL) L.insertAdjacentHTML('afterbegin', `<a href="${SPOTIFY_URL}" target="_blank" rel="noopener">Spotify ↗</a>`);
+})();
+
+/* clock + calendar */
+function tickClock(){
+  const d = new Date();
+  let h = d.getHours();
+  const am = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12;
+  $('clockTime').textContent = h + ':' + String(d.getMinutes()).padStart(2,'0');
+  $('clockAmpm').textContent = am;
+}
+tickClock(); setInterval(tickClock, 5000);
+(function(){
+  const d = new Date();
+  $('calDate').textContent = d.getDate();
+  $('calMonth').textContent = d.toLocaleString('en-IN',{month:'long'}).toUpperCase();
+})();
+
+/* presence counter */
+let online = 23 + Math.floor(Math.random()*14);
+function tickOnline(){
+  online = Math.max(12, Math.min(58, online + (Math.random()<.5?-1:1)*Math.ceil(Math.random()*2)));
+  $('onlineCount').textContent = online;
+}
+tickOnline(); setInterval(tickOnline, 4000);
+
+/* queue */
+function buildQueue(){
+  queue = SONGS.slice();
+  if (SHUFFLE) for (let i=queue.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [queue[i],queue[j]]=[queue[j],queue[i]]; }
+}
+function nextVideo(){
+  if (!queue.length) return null;
+  if (AD_BREAKS.length && songsSinceAd >= AD_EVERY && !isAd){
+    isAd = true; songsSinceAd = 0;
+    return AD_BREAKS[Math.floor(Math.random()*AD_BREAKS.length)];
+  }
+  isAd = false; songsSinceAd++;
+  const v = queue[qi]; qi = (qi+1) % queue.length;
+  if (qi === 0 && SHUFFLE) buildQueue();
+  return v;
+}
+
+/* metadata (no API key) */
+async function updateMeta(id){
+  $('npThumb').src = 'https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';
+  $('npTitle').textContent = isAd ? '📢 Ad break' : 'Chal raha hai…';
+  $('npChan').textContent = '';
+  try{
+    const r = await fetch('https://noembed.com/embed?url=https://www.youtube.com/watch?v='+id);
+    const j = await r.json();
+    if (j.title) $('npTitle').textContent = (isAd?'📢 ':'') + j.title;
+    if (j.author_name) $('npChan').textContent = j.author_name;
+  }catch(e){}
+}
+
+/* progress */
+function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+setInterval(()=>{
+  if (!player || !tvOn || !player.getDuration) return;
+  const d = player.getDuration()||0, t = player.getCurrentTime()||0;
+  if (d>0){ $('npProg').style.width=(t/d*100)+'%'; $('npTime').textContent=fmt(t)+' / '+fmt(d); }
+}, 800);
+
+/* YouTube IFrame API */
+const tag = document.createElement('script');
+tag.src = 'https://www.youtube.com/iframe_api';
+document.head.appendChild(tag);
+
+window.onYouTubeIframeAPIReady = function(){
+  player = new YT.Player('ytplayer', {
+    height:'1', width:'1',
+    playerVars:{ autoplay:0, controls:0, disablekb:1, playsinline:1, rel:0, origin: location.origin },
+    events:{
+      onReady: ()=>{ ready = true; },
+      onStateChange: (e)=>{
+        if (e.data === YT.PlayerState.ENDED) playNext();
+        if (e.data === YT.PlayerState.PLAYING){ setPlayIcon(false); body.classList.remove('paused'); clearTimeout(watchdog); }
+        if (e.data === YT.PlayerState.PAUSED){ setPlayIcon(true); body.classList.add('paused'); }
+      },
+      onError: ()=> playNext()
+    }
+  });
+};
+
+function setPlayIcon(showPlay){
+  $('icoPlay').style.display = showPlay ? '' : 'none';
+  $('icoPause').style.display = showPlay ? 'none' : '';
+}
+
+function playNext(){
+  const id = nextVideo();
+  if (!id) return;
+  $('screen').classList.toggle('is-break', isAd);
+  $('osd').textContent = isAd ? 'CH-05 • break' : 'CH-05';
+  updateMeta(id);
+  player.loadVideoById(id);
+  player.setVolume(85);
+  clearTimeout(watchdog);
+  watchdog = setTimeout(()=>{
+    if (player.getPlayerState() !== YT.PlayerState.PLAYING) playNext();
+  }, 8000);
+}
+
+/* TV power */
+function powerOn(){
+  if (location.protocol === 'file:' || !SONGS.length){ $('setupNotice').classList.add('show'); return; }
+  if (!ready || tvOn) return;
+  tvOn = true;
+  const scr = $('screen');
+  setTimeout(()=>{
+    scr.classList.add('is-on');
+    body.classList.add('tv-on');
+    $('tagline').textContent = 'ab bas dekhte raho — channel TV decide karti hai 😌';
+    buildQueue(); qi = 0; songsSinceAd = 0;
+    playNext();
+  }, 300);
+}
+function togglePause(){
+  if (!tvOn || !player) return;
+  const st = player.getPlayerState();
+  if (st === YT.PlayerState.PLAYING) player.pauseVideo();
+  else player.playVideo();
+}
+$('tv').addEventListener('click', ()=> tvOn ? togglePause() : powerOn());
+$('tv').addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tvOn?togglePause():powerOn(); }});
+$('playBtn').addEventListener('click', togglePause);
+$('setupNotice').addEventListener('click', ()=> $('setupNotice').classList.remove('show'));
+</script>
+</body>
+</html>

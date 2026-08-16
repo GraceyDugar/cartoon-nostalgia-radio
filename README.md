@@ -12,7 +12,7 @@ Click the TV. It decides what plays. No skip button —
 
 ## 🔗 Live
 
-**[→ Watch it here](5bajekacartoon.netlify.app)** *(update this link after deploying)*
+**[→ Watch it here](https://5bajekacartoon.netlify.app)** *(update this link after deploying)*
 
 ## ✨ What it does
 

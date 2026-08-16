@@ -8,6 +8,9 @@ cartoons on the living-room TV, and nothing else in the world mattered.
 Click the TV. It decides what plays. No skip button —
 *remote papa ke paas hai.* 😌
 
+<img width="1600" height="747" alt="WhatsApp Image 2026-08-16 at 22 23 24" src="https://github.com/user-attachments/assets/5dac3dcd-1af9-4b62-bdb5-8f8eaecd3075" />
+
+
 <!-- SCREENSHOT HERE — drag your screenshot into this spot while editing on GitHub -->
 
 ## 🔗 Live
